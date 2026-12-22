@@ -1,0 +1,44 @@
+
+name: AI Security CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Validate Python syntax
+        run: python -m compileall -q .
+
+      - name: Run security unit tests
+        run: python -m unittest -v test_sanitizer
+
+      - name: Validate synthetic alert
+        run: python -m json.tool sample_alert.json
+
+      - name: Execute sanitization tool
+        run: python sanitize_alert.py
+
+      - name: Validate documentation
+        run: |
+          test -s README.md
+          test -s Copilot-SOC-Playbook.md
+          test -s Gemini-SOC-Playbook.md
+          test -s SOC-Prompt-Library.md
+          test -s AI-Security-Policy.md
+          test -s AI-Investigation-Report.md
