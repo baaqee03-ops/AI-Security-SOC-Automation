@@ -1,0 +1,11 @@
+
+{
+    "alert_id": "ALERT-0001",
+    "alert_type": "Failed Authentication",
+    "severity": "High",
+    "event_count": 25,
+    "username": "labuser@example.test",
+    "hostname": "LAB-WIN11-01",
+    "source_ip": "192.0.2.25",
+    "password": "FICTIONAL-TEST-VALUE"
+}
